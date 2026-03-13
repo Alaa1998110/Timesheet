@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Timesheet
+{% endblock title %}
+  
+
+{% block content %}
+<ul>
+    {% for task in lists %}
+    <li>
+      <a href="{% url 'detail_tasks' task.pk %}">
+        <h1>
+      {{ task.day }}
+      {{ task.task }}
+      </h1>
+      </a>
+      <a href="{% url 'update_tasks' task.pk %}"><input class="btn btn-primary" type="button" value="Edit"></a>
+      <a href="{% url 'delete_tasks' task.pk %}"><input class="btn btn-danger" type="button" value="Delete"></a>
+      <a href="{% url 'add_tasks' %}"><input class="btn btn-info" type="button" value="Add Task"></a>
+    </li>
+    <br>
+    {% endfor %}
+ </ul>
+
+{% endblock content %}
